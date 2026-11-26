@@ -1,0 +1,157 @@
+/* ShopSphere - Responsive Styles (css/responsive.css) */
+
+/* Laptop / Small Desktop */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .hero {
+        margin: 20px 4%;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .category-container,
+    .product-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-detail-card {
+        gap: 28px;
+        padding: 26px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .navbar .theme-toggle {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+
+    .navbar nav {
+        order: 5;
+    }
+
+    .navbar {
+        padding: 0 5%;
+        flex-wrap: wrap;
+    }
+
+    .navbar nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--surface);
+        padding: 18px 0 22px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .navbar nav.open {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: auto;
+        margin: 16px 4%;
+        padding: 42px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-highlights {
+        max-width: 100%;
+    }
+
+    .category-container,
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .promo-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 36px 6%;
+    }
+
+    .product-detail-card {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-box {
+        grid-template-columns: 1fr;
+    }
+
+    .order-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .category-container,
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item img {
+        width: 100%;
+        height: 150px;
+    }
+
+    .cart-summary-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .order-meta-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .success-card {
+        padding: 28px 18px;
+    }
+
+    #toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
+}

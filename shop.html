@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | ShopSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/product-images.js"></script>
+<script src="js/gate.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Shop<span>Sphere.</span></a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+
+        <nav id="main-nav">
+            <a href="index.html">Home </a>
+            <a href="shop.html" class="active">Shop </a>
+            <a href="wishlist.html">Wishlist <span class="nav-badge wishlist-badge">0</span></a>
+            <a href="cart.html">Cart <span class="nav-badge cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="section-heading">
+                <p>EXPLORE OUR PRODUCTS</p>
+                <h2>Our Collection</h2>
+            </div>
+
+            <div class="shop-toolbar">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search products by title, brand, or category..."
+                    aria-label="Search products"
+                >
+
+                <div class="sort-container">
+                    <label for="sort-products">Sort By:</label>
+                    <select id="sort-products">
+                        <option value="default">Default</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="category-filters"></div>
+
+            <div class="results-bar">
+                <span id="results-count">Loading catalog...</span>
+            </div>
+
+            <div id="shop-products" class="product-container">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading products...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Shop<span>Sphere.</span></div>
+                <p>Your modern online shopping destination for electronics, fashion, beauty, and everyday essentials.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop All Products</a></li>
+                    <li><a href="wishlist.html">My Wishlist</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="shop.html?category=electronics">Electronics</a></li>
+                    <li><a href="shop.html?category=fashion">Fashion</a></li>
+                    <li><a href="shop.html?category=beauty">Beauty</a></li>
+                    <li><a href="shop.html?category=accessories">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">© 2026 ShopSphere. Academic Web Engineering Project. All rights reserved.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/products.js"></script>
+<script src="js/product-images.js"></script>
+</body>
+</html>

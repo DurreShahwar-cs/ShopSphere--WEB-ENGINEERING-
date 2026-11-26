@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopSphere</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/product-images.js"></script>
+<script src="js/gate.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Shop<span>Sphere.</span></a>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+
+        <nav id="main-nav">
+            <a href="index.html">Home </a>
+            <a href="shop.html">Shop </a>
+            <a href="wishlist.html">Wishlist <span class="nav-badge wishlist-badge">0</span></a>
+            <a href="cart.html" class="active">Cart <span class="nav-badge cart-badge">0</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section checkout-section">
+            <div class="section-heading">
+                <p>ALMOST THERE</p>
+                <h2> Checkout</h2>
+            </div>
+
+            <div id="checkout-wrapper">
+                <div class="checkout-box">
+                    <form id="checkout-form" class="checkout-form-card" novalidate>
+                        <h3>Customer & Shipping Information</h3>
+
+                        <div id="checkout-error" class="form-error-banner" role="alert"></div>
+
+                        <div class="form-group">
+                            <label for="customer-name">Full Name *</label>
+                            <input type="text" id="customer-name" placeholder="e.g., Dure" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-email">Email Address *</label>
+                            <input type="email" id="customer-email" placeholder="e.g., dure@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-phone">Phone Number *</label>
+                            <input type="tel" id="customer-phone" placeholder="e.g., +92 300 1234567" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-city">City *</label>
+                            <input type="text" id="customer-city" placeholder="e.g., Khairpur " required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer-address">Street Delivery Address *</label>
+                            <textarea id="customer-address" placeholder="House/Apartment number, Street, Area" required></textarea>
+                        </div>
+
+                        <h3>Payment Option (Academic Demo)</h3>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Cash on Delivery (Demo)" checked>
+                            Cash on Delivery ()
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Simulated Wallet / Invoice ()">
+                            Simulated Wallet /  Invoice
+                        </label>
+
+                        <p class="-disclaimer">
+                            Note: This is an academic front-end demonstration. No real payment is processed and no personal form details are stored in LocalStorage.
+                        </p>
+
+                        <button type="submit" class="shop-btn" style="width: 100%;">
+                            Place Order →
+                        </button>
+                    </form>
+
+                    <div id="checkout-total"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">Shop<span>Sphere.</span></div>
+                <p>Your modern online shopping destination for electronics, fashion, beauty, and everyday essentials.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop All Products</a></li>
+                    <li><a href="wishlist.html">My Wishlist</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="shop.html?category=electronics">Electronics</a></li>
+                    <li><a href="shop.html?category=fashion">Fashion</a></li>
+                    <li><a href="shop.html?category=beauty">Beauty</a></li>
+                    <li><a href="shop.html?category=accessories">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">© 2026 ShopSphere. Academic Web Engineering Project. All rights reserved.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

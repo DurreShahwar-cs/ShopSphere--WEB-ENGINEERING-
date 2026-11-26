@@ -1,0 +1,565 @@
+/* ShopSphere - Light Blush Pink & Fresh Mint Theme + Buyer Gate Modal */
+:root {
+    --bg-light: #fdf8fa;
+    --surface-card: #ffffff;
+    --surface-tint: #f3fbf8;
+    --ink-dark: #1f2933;
+    --ink-muted: #5c6b73;
+
+    --accent-pink: #e11d74;
+    --accent-pink-soft: #fce7f3;
+    --accent-pink-hover: #be125f;
+
+    --accent-mint: #0d9488;
+    --accent-mint-soft: #ccfbf1;
+    --accent-mint-dark: #0f766e;
+
+    --border-soft: #f1dce6;
+    --shadow-soft: 0 10px 28px rgba(31, 41, 51, 0.06);
+}
+
+body {
+    background-color: var(--bg-light) !important;
+    color: var(--ink-dark) !important;
+}
+
+.product-card,
+.cart-item,
+.cart-card,
+.product-detail-card,
+#checkout-wrapper,
+#product-detail,
+.summary-box,
+.checkout-form-card,
+#checkout-total {
+    background-color: var(--surface-card) !important;
+    border: 1px solid var(--border-soft) !important;
+    box-shadow: var(--shadow-soft) !important;
+}
+
+.product-badge,
+.category-badge,
+.tag-mint {
+    background-color: var(--accent-mint-soft) !important;
+    color: var(--accent-mint-dark) !important;
+    border: 1px solid rgba(13, 148, 136, 0.2) !important;
+}
+
+button.primary,
+.btn-primary,
+.shop-btn,
+.add-to-cart-btn,
+.checkout-btn,
+#buy-now-btn,
+.ss-btn-submit {
+    background: linear-gradient(135deg, var(--accent-pink), #ec4899) !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+button.primary:hover,
+.btn-primary:hover,
+.shop-btn:hover,
+.add-to-cart-btn:hover,
+.checkout-btn:hover,
+#buy-now-btn:hover,
+.ss-btn-submit:hover {
+    background: linear-gradient(135deg, var(--accent-pink-hover), var(--accent-pink)) !important;
+}
+
+.secondary-btn {
+    border: 1.5px solid var(--accent-mint) !important;
+    color: var(--accent-mint-dark) !important;
+    background: var(--surface-tint) !important;
+}
+
+.secondary-btn:hover {
+    background: var(--accent-mint-soft) !important;
+}
+
+.price,
+.detail-price,
+.product-price,
+.checkout-grand-total,
+.free-shipping,
+a.active,
+.category-btn.active,
+.filter-btn.active {
+    color: var(--accent-mint-dark) !important;
+}
+
+.category-btn.active,
+.filter-btn.active {
+    background-color: var(--accent-mint-soft) !important;
+    border-color: var(--accent-mint) !important;
+}
+
+/* Buyer Verification / Login Modal */
+.ss-gate-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 41, 51, 0.55);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.ss-gate-backdrop.is-open {
+    display: flex;
+    animation: ssFadeIn 0.2s ease-out;
+}
+
+@keyframes ssFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.ss-gate-modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 26px 24px 22px;
+    box-shadow: 0 24px 60px rgba(31, 41, 51, 0.22);
+}
+
+.ss-gate-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-light);
+    color: var(--ink-muted);
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.ss-gate-close:hover {
+    background: var(--accent-pink-soft);
+    color: var(--accent-pink);
+    border-color: var(--accent-pink);
+}
+
+.ss-gate-header h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink-dark);
+}
+
+.ss-gate-header p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+}
+
+.ss-mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 16px 0 12px;
+}
+
+.ss-mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border-soft);
+    background: var(--bg-light);
+    color: var(--ink-dark);
+    cursor: pointer;
+}
+
+.ss-mode-btn strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.ss-mode-btn span {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+}
+
+.ss-mode-btn.is-selected {
+    background: var(--accent-mint-soft);
+    border-color: var(--accent-mint);
+    color: var(--accent-mint-dark);
+}
+
+.ss-mode-btn.is-selected span {
+    color: var(--accent-mint-dark);
+}
+
+.ss-mode-note {
+    background: var(--surface-tint);
+    border-left: 3px solid var(--accent-mint);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--ink-dark);
+    margin-bottom: 14px;
+}
+
+.ss-gate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ss-gate-field {
+    margin-bottom: 10px;
+}
+
+.ss-gate-field.full-width {
+    grid-column: span 2;
+}
+
+.ss-gate-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-dark);
+    margin-bottom: 4px;
+}
+
+.ss-gate-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #e6d3dc;
+    background: #ffffff;
+    color: var(--ink-dark);
+    font-size: 13.5px;
+}
+
+.ss-gate-field input:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 0 3px rgba(225, 29, 116, 0.12);
+}
+
+.ss-gate-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.ss-btn-cancel {
+    flex: 1;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-soft);
+    background: #ffffff;
+    color: var(--ink-dark);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ss-btn-submit {
+    flex: 2;
+    padding: 11px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Enhanced Authentic Mode & Incognito Mode Buttons */
+.ss-mode-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    margin: 16px 0 14px !important;
+}
+
+.ss-mode-tab {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    text-align: left !important;
+    width: 100% !important;
+    padding: 13px 14px !important;
+    border-radius: 14px !important;
+    border: 2px solid #f1dce6 !important;
+    background: #fdf8fa !important;
+    color: #1f2933 !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+    transition: all 0.22s ease !important;
+    box-shadow: 0 2px 8px rgba(31, 41, 51, 0.04) !important;
+    position: relative !important;
+}
+
+.ss-mode-tab:hover {
+    transform: translateY(-2px) !important;
+    border-color: #d8b4c8 !important;
+    box-shadow: 0 6px 16px rgba(31, 41, 51, 0.08) !important;
+}
+
+.ss-mode-tab strong {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    margin-bottom: 4px !important;
+    color: inherit !important;
+}
+
+.ss-mode-tab span {
+    display: block !important;
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    color: #5c6b73 !important;
+}
+
+/* Active State: Authentic Mode (Fresh Mint) */
+.ss-mode-tab.active-authentic {
+    background: linear-gradient(135deg, #ecfdf5, #ccfbf1) !important;
+    border-color: #0d9488 !important;
+    color: #0f766e !important;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.18) !important;
+}
+
+.ss-mode-tab.active-authentic strong::before {
+    content: "✓";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #0d9488;
+    color: #ffffff;
+    font-size: 11px;
+}
+
+.ss-mode-tab.active-authentic span {
+    color: #115e59 !important;
+}
+
+/* Active State: Incognito Mode (Blush Pink) */
+.ss-mode-tab.active-incognito {
+    background: linear-gradient(135deg, #fff1f2, #fce7f3) !important;
+    border-color: #e11d74 !important;
+    color: #be125f !important;
+    box-shadow: 0 8px 20px rgba(225, 29, 116, 0.18) !important;
+}
+
+.ss-mode-tab.active-incognito strong::before {
+    content: "🕵️";
+    font-size: 13px;
+}
+
+.ss-mode-tab.active-incognito span {
+    color: #9d174d !important;
+}
+
+/* Info Banner Styling */
+.ss-mode-banner {
+    background: #f3fbf8 !important;
+    border-left: 3.5px solid #0d9488 !important;
+    padding: 10px 13px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    color: #1f2933 !important;
+    margin-bottom: 14px !important;
+    line-height: 1.45 !important;
+}
+
+.ss-gate-sub {
+    margin: 6px 0 4px !important;
+    font-size: 13px !important;
+    color: #5c6b73 !important;
+}
+
+.ss-gate-error {
+    display: none;
+    background: #fff1f2 !important;
+    border: 1px solid #fecdd3 !important;
+    color: #be123c !important;
+    padding: 8px 12px !important;
+    border-radius: 10px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Enhanced Navbar Session & Orders Pills (.nav-session-pill) */
+.nav-session-pill,
+#nav-session-pill,
+#nav-history-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding: 8px 15px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #0d9488 !important;
+    background: linear-gradient(135deg, #f3fbf8, #ccfbf1) !important;
+    color: #0f766e !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14) !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-session-pill:hover,
+#nav-session-pill:hover,
+#nav-history-btn:hover {
+    background: linear-gradient(135deg, #ccfbf1, #99f6e4) !important;
+    border-color: #0f766e !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.22) !important;
+}
+
+/* Incognito Active State in Navbar */
+.nav-session-pill.is-incognito,
+#nav-session-pill.is-incognito {
+    background: linear-gradient(135deg, #fce7f3, #fbcfe8) !important;
+    border-color: #e11d74 !important;
+    color: #be125f !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 116, 0.16) !important;
+}
+
+.nav-session-pill.is-incognito:hover,
+#nav-session-pill.is-incognito:hover {
+    background: linear-gradient(135deg, #fbcfe8, #f9a8d4) !important;
+    border-color: #be125f !important;
+}
+
+/* Larger Circular Icon-Only Theme Toggle Button */
+.nav-dark-toggle,
+#nav-dark-toggle,
+.theme-toggle-btn,
+#theme-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    color: #1f2933 !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+    transition: all 0.2s ease !important;
+}
+
+.nav-dark-toggle:hover,
+#nav-dark-toggle:hover,
+.theme-toggle-btn:hover,
+#theme-toggle:hover {
+    transform: translateY(-1px) scale(1.05) !important;
+    border-color: #0d9488 !important;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.18) !important;
+}
+
+body.dark-mode .nav-dark-toggle,
+body.dark-mode #nav-dark-toggle,
+body.dark-mode .theme-toggle-btn,
+body.dark-mode #theme-toggle {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+/* Full Page Dark Mode (.dark-mode) */
+body.dark-mode {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode header,
+body.dark-mode .navbar,
+body.dark-mode .site-header {
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-bottom-color: #1e293b !important;
+}
+
+body.dark-mode header .logo,
+body.dark-mode .logo,
+body.dark-mode #main-nav a {
+    color: #f8fafc !important;
+}
+
+body.dark-mode #main-nav a:hover,
+body.dark-mode #main-nav a.active {
+    color: #2dd4bf !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode .section-title,
+body.dark-mode .product-card h3,
+body.dark-mode .product-title {
+    color: #f8fafc !important;
+}
+
+body.dark-mode .product-card,
+body.dark-mode .card,
+body.dark-mode .ss-gate-modal {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode input[type="text"],
+body.dark-mode input[type="search"],
+body.dark-mode input[type="email"],
+body.dark-mode input[type="tel"],
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .category-btn,
+body.dark-mode .filter-btn,
+body.dark-mode .category-filters button {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .category-btn.active,
+body.dark-mode .filter-btn.active,
+body.dark-mode .category-filters button.active {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #14b8a6 !important;
+}
